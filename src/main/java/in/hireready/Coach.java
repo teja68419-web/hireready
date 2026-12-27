@@ -24,7 +24,7 @@ class Coach {
         "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "STOP"
     );
     private final ObjectMapper mapper;
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
     private final String key = System.getenv().getOrDefault("GEMINI_API_KEY","").strip();
     private final String model = System.getenv().getOrDefault("GEMINI_MODEL","gemini-2.5-flash").strip().replaceFirst("^models/", "");
     private final Deque<Instant> calls = new ArrayDeque<>();
@@ -60,13 +60,15 @@ class Coach {
                 "contents",List.of(Map.of("parts",List.of(Map.of("text",data.toString())))),
                 "generationConfig",Map.of("responseMimeType","application/json","maxOutputTokens",3000));
             var request = HttpRequest.newBuilder(URI.create("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent"))
-                .timeout(Duration.ofSeconds(30)).header("x-goog-api-key",key).header("Content-Type","application/json")
+                .timeout(Duration.ofSeconds(90)).header("x-goog-api-key",key).header("Content-Type","application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body))).build();
             var response = client.send(request,HttpResponse.BodyHandlers.ofString());
             return decode(mode, response.statusCode(), response.body());
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             throw failed(mode, 0, "INTERRUPTED");
+        } catch (HttpConnectTimeoutException ex) {
+            throw failed(mode, 0, "CONNECT_TIMEOUT");
         } catch (HttpTimeoutException ex) {
             throw failed(mode, 0, "TIMEOUT");
         } catch (java.io.IOException ex) {
