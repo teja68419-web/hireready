@@ -1,0 +1,25 @@
+{
+  "name": "hireready-web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "offline": "vite build --mode offline --outDir preview"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

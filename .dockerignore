@@ -1,0 +1,13 @@
+target/
+data/
+node_modules/
+dist/
+preview/
+.env*
+*.log
+*.jar
+.idea/
+.vscode/
+*.iml
+.git
+HireReady.html
