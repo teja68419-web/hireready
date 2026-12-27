@@ -38,7 +38,7 @@ export const session = () => {
 export async function api(path, data, method = data ? "POST" : "GET") {
   const res = await fetch("/api/" + path, {
     method,
-    signal: AbortSignal.timeout(35000),
+    signal: AbortSignal.timeout(path.startsWith("coach/") ? 110000 : 35000),
     headers: {
       "Content-Type": "application/json",
       Authorization:
